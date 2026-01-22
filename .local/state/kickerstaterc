@@ -1,0 +1,14 @@
+InstalledApps=org.kde.iconexplorer.desktop,org.kde.kate.desktop,org.kde.plasmaengineexplorer.desktop,org.kde.plasma.lookandfeelexplorer.desktop,org.kde.plasma.themeexplorer.desktop,assistant.desktop,qdbusviewer.desktop,linguist.desktop,designer.desktop,org.kde.kinfocenter.desktop,assistant.desktop,org.kde.plasma-welcome.desktop,bssh.desktop,bvnc.desktop,firefox.desktop,qv4l2.desktop,qvidcap.desktop,avahi-discover.desktop,org.kde.drkonqi.coredump.gui.desktop,org.kde.discover.desktop,org.kde.dolphin.desktop,lstopo.desktop,org.kde.kinfocenter.desktop,calamares.desktop,kitty.desktop,org.kde.kmenuedit.desktop,org.kde.plasma-systemmonitor.desktop,systemsettings.desktop,org.kde.plasma.emojier.desktop,org.kde.kate.desktop,org.kde.kwrite.desktop,org.kde.spectacle.desktop
+
+[Application][calamares.desktop]
+FirstSeen=2026,1,21
+
+[Application][cmake-gui.desktop]
+FirstSeen=2026,1,21
+LastSeen=2026,1,21
+
+[Application][org.kde.kate.desktop]
+FirstSeen=2026,1,21
+
+[Application][org.kde.kwrite.desktop]
+FirstSeen=2026,1,21

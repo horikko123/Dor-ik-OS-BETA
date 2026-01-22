@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com/" />
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com/" />
+    <link rel="preconnect" href="https://fonts.gstatic.com/" />
+    <link rel="dns-prefetch" href="https://poyrazhosting.com.tr/" />
+    <link rel="preconnect" href="https://poyrazhosting.com.tr/" />
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="content-language" content="tr" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Linux Sudo Visudo ile Kullanıcı ve Group Yetkilendirmesi - Poyraz Hosting | Ücretsiz Hosting ve Ücretsiz Domain" />
+    <meta property="og:description" content="2007 yılında kurulan Poyraz Hosting, profesyonel barındırma ve alan adı hizmetleri sunmaktadır." />
+    <meta property="og:image" content="/templates/poyrazz/assets/img/logo-color.png" />
+    <meta property="og:url" content="http://poyrazhosting.com.tr/" />
+    <meta property="og:site_name" content="http://poyrazhosting.com.tr/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:site" content="@Poyraz Hosting" />
+    <meta name="twitter:creator" content="@Poyraz Hosting">
+    <meta name="twitter:title" content="Linux Sudo Visudo ile Kullanıcı ve Group Yetkilendirmesi - Poyraz Hosting | Ücretsiz Hosting ve Ücretsiz Domain" />
+    <meta name="twitter:description" content="2007 yılında kurulan Poyraz Hosting, profesyonel barındırma ve alan adı hizmetleri sunmaktadır." />
+    <meta name="twitter:image" content="/templates/poyrazz/assets/img/logo-color.png" />
+    <meta name="twitter:url" content="http://poyrazhosting.com.tr/" />
+    <meta name="robots" content="all" />
+    <meta name="googlebot" content="index, follow, archive" />
+    <meta name="msnbot" content="index, follow" />
+    <meta name="author" content="Poyraz Hosting" />
+    <meta name="publisher" content="Poyraz Hosting" />
+    <meta name="copyright" content="© 2007" />
+    <meta name="owner" content="Poyraz Hosting" />
+    <meta name="classification" content="Poyraz Hosting" />
+    <meta name="URL" content="http://poyrazhosting.com.tr/" />
+    <meta name="identifier-URL" content="http://poyrazhosting.com.tr/" />
+    <meta name="rating" content="All" />
+    <meta name="distribution" content="Global" />
+    <meta name="designer" content="Poyraz Hosting" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="format-detection" content="address=no" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="theme-color" content="#007BFF" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="apple-touch-icon" sizes="57x57" href="/templates/poyrazz/assets/img/apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="/templates/poyrazz/assets/img/apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/templates/poyrazz/assets/img/apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="/templates/poyrazz/assets/img/apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/templates/poyrazz/assets/img/apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="/templates/poyrazz/assets/img/apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="/templates/poyrazz/assets/img/apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/templates/poyrazz/assets/img/apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/templates/poyrazz/assets/img/apple-icon-180x180.png">
+    <link rel="icon" type="image/png" sizes="192x192"  href="/templates/poyrazz/assets/img/android-icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/templates/poyrazz/assets/img/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/templates/poyrazz/assets/img/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/templates/poyrazz/assets/img/favicon-16x16.png">
+    <link rel="manifest" crossorigin="use-credentials" href="/templates/poyrazz/assets/img/manifest.json">
+    <meta http-equiv="Cache-control" content="public" max-age="31536000">
+    
+
+    
+    <title>Linux Sudo Visudo ile Kullanıcı ve Group Yetkilendirmesi - Poyraz Hosting</title>
+    <meta name="description" content="Uygun hosting paketleriyle bütçenizi hızlı hosting paketleri ile güç sizde!" />
+    
+
+<script type="text/javascript">
+window.onload = function() {
+    var _gaq = _gaq || [];
+    _gaq.push(['_setAccount', 'UA-116827210-1']);
+    _gaq.push(['_setDomainName', 'poyrazhosting.com.tr']);
+    _gaq.push(['_trackPageview']);
+
+    (function() {
+        var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+        ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+        var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+    })();
+};
+</script>
+
+
+
+    
+    <!-- Tawk.to -->
+    
+
+    <link rel="stylesheet" href="/templates/poyrazz/assets/css/main.css">
+    <script src="/templates/poyrazz/assets/js/vendors/jquery-3.5.1.min.js" ></script>
+    <style>
+        .container-something{
+            max-width:1400px;
+            width:100%;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 0!important;
+            padding-right: 0!important;
+        }
+    </style>
+</head>
+
+<body>
+    
+        
+
+    <div id="preloader">
+        <div class="preloader-wrap">
+            <img src="/templates/poyrazz/assets/img/logo-color.png" height="40px" width="177px"  alt="Poyraz Hosting Logo" class="img-fluid" />
+            <div class="preloader">
+                <i>.</i>
+                <i>.</i>
+                <i>.</i>
+            </div>
+        </div>
+    </div>
+    <div class="topheader">
+        <div class="topheader-left-inside"></div>
+        <div class="topheader-left">
+            <div class="container">
+                <ul>
+                    <li>
+                        <i class="fa fa-envelope"></i> <a title="Poyraz Hosting mail" href="mail:info@poyrazhosting.com.tr"> info@poyrazhosting.com.tr </a>
+                    </li>
+                    <li>
+                        <i class="fa fa-phone"></i> <a title="Poyraz Hosting ara" href="tel:+908508404329"> 0850 840 4329 </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="topheader-right">
+            <div class="container">
+                <ul>
+                                        <li onclick="location.href = '/register.php';">
+                        <i class="fa fa-user"></i> <a title="Kayıt Ol" href="/register.php"> Kayıt Ol</a>
+                    </li>
+                                        <li onclick="location.href = '/clientarea.php';">
+                       <a title="Müşteri Paneli" href="/clientarea.php"> <i class="fa fa-id-card"></i>  Müşteri Paneli</a>
+                    </li>
+                    <li  onclick="location.href = '/submitticket.php';">
+                        <i class="fa fa-commenting"></i> <a title="Destek" href="/submitticket.php"> Destek </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <header id="header" style="background-color:red !important" class="header-main">
+        <div id="logoAndNav" class="main-header-menu-wrap bg-transparent fixed-top">
+            <div class="header-bar  header-bar-r  container-something">
+                <nav class="js-mega-menu navbar navbar-expand-md header-nav">
+
+                    <a class="navbar-brand pt-0" href="/" title="Poyraz_Logo"><img height="100%" width="100%" src="/templates/poyrazz/assets/img/logo-color.png" alt="logo" class="img-fluid" /></a>
+                    <button type="button" class="navbar-toggler btn ph-color" aria-expanded="false" aria-controls="navBar" title="Menu" data-toggle="collapse" data-target="#navBar">
+                        <span id="hamburgerTrigger">
+                            <span class="ti-menu"></span>
+                        </span>
+                    </button>
+                    <div id="navBar" class="collapse navbar-collapse">
+                        <ul class="navbar-nav ml-auto main-navbar-nav">
+                            <li class="nav-item hs-has-mega-menu custom-nav-item" data-position="center">
+                                <a id="domains" class="nav-link custom-nav-link main-link-toggle" title="Domain" href="#domain" aria-haspopup="true" aria-expanded="false">Domain</a>
+                                <div class="hs-mega-menu main-sub-menu" style="width: 715px" aria-labelledby="domain">
+                                    <div class="row no-gutters">
+                                        <div class="col-md-6">
+                                            <div class="menu-item-wrap py-0 p-md-3 p-lg-3">
+                                                <div class="title-with-icon-item">
+                                                    <a class="title-with-icon-link" title="Ücretsiz domain" href="/cart.php?a=add&pid=67">
+                                                        <div class="media align-items-center">
+                                                            <div class="menu-item-icon rounded-circle primary-bg">
+                                                                <i class="fas fa-globe"></i>
+                                                            </div>
+                                                            <div class="media-body">
+                                                                <span class="u-header__promo-title">Ücretsiz Alan Adı</span>
+                                                                <small class="u-header__promo-text">Ücretsiz Alan Adı & Ücretsiz Hosting!</small>
+                                                            </div>
+                                                        </div>
+                                                    </a>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="menu-item-wrap py-0 p-md-3 p-lg-3">
+                                                <div class="title-with-icon-item">
+                                                    <a class="title-with-icon-link" title="Premium Domain" href="/domainchecker.php">
+                                                        <div class="media align-items-center">
+                                                            <div class="menu-item-icon rounded-circle accent-bg">
+                                                                <i class="fas fa-globe"></i>
+                                                            </div>
+                                                            <div class="media-body">
+                                                                <span class="u-header__promo-title">Premium Alan Adı</span>
+                                                                <small class="u-header__promo-text">49.90₺ Başlayan fiyatlarla</small>
+                                                            </div>
+                                                        </div>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="nav-item hs-has-mega-menu custom-nav-item" data-position="center">
+                                <a id="hosting" class="nav-link custom-nav-link main-link-toggle" title="Hosting" href="#hosting" aria-haspopup="true" aria-expanded="false">Hosting</a>
+                                <div class="hs-mega-menu main-sub-menu" style="width: 715px" aria-labelledby="hosting">
+                                    <div class="row no-gutters">
+                                        <div class="col-md-6">
+                                            <div class="menu-item-wrap py-0 p-md-3 p-lg-3">
+                                                <div class="title-with-icon-item">
+                                                    <a class="title-with-icon-link" title="Ücretsiz hosting" href="/cart.php?a=add&pid=67">
+                                                        <div class="media align-items-center">
+                                                            <div class="menu-item-icon rounded-circle primary-bg">
+                                                                <i class="fas fa-server"></i>
+                                                            </div>
+                                                            <div class="media-body">
+                                                                <span class="u-header__promo-title">Ücretsiz Hosting</span>
+                                                                <small class="u-header__promo-text">Tamamen ücretsiz hosting hizmetimiz.</small>
+                                                            </div>
+                                                        </div>
+                                                    </a>
+                                                </div>
+                                                <div class="title-with-icon-item">
+                                                    <a class="title-with-icon-link" title="Premium Hosting" href="/paylasimli_hosting.php">
+                                                        <div class="media align-items-center">
+                                                            <div class="menu-item-icon rounded-circle accent-bg">
+                                                                <i class="fas fa-award"></i>
+                                                            </div>
+                                                            <div class="media-body">
+                                                                <span class="u-header__promo-title">Premium Hosting</span>
+                                                                <small class="u-header__promo-text">Premium paketler ile siteniz hızlı çalışacak!</small>
+                                                            </div>
+                                                        </div>
+                                                    </a>
+
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <div class="menu-item-wrap py-0 p-md-3 p-lg-3">
+                                                <div class="title-with-icon-item">
+                                                    <a class="title-with-icon-link" title="Business Hosting" href="/kurumsal_hosting.php">
+                                                        <div class="media align-items-center">
+                                                            <div class="menu-item-icon rounded-circle primary-bg">
+                                                                <i class="fas fa-building"></i>
+                                                            </div>
+                                                            <div class="media-body">
+                                                                <span class="u-header__promo-title">Business Hosting</span>
+                                                                <small class="u-header__promo-text">Firmanıza uygun kurumsal hosting paketleri!</small>
+                                                            </div>
+                                                        </div>
+                                                    </a>
+                                                </div>
+                                                <div class="title-with-icon-item">
+                                                    <a class="title-with-icon-link" title="Reseller Hosting" href="/reseller_hosting.php">
+                                                        <div class="media align-items-center">
+                                                            <div class="menu-item-icon rounded-circle accent-bg">
+                                                                <i class="fas fa-house"></i>
+                                                            </div>
+                                                            <div class="media-body">
+                                                                <span class="u-header__promo-title">Reseller Hosting</span>
+                                                                <small class="u-header__promo-text">Bayiler için hazırlanmış Reseller paketleri!</small>
+                                                            </div>
+                                                        </div>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </li>
+
+
+                            <li class="nav-item hs-has-mega-menu custom-nav-item position-relative" data-position="center">
+                                <a id="sunucu" class="nav-link custom-nav-link main-link-toggle" title="Sunucu" href="#sunucu" aria-haspopup="true" aria-expanded="false">Sunucu</a>
+
+                                <div class="hs-mega-menu main-sub-menu" style="width: 715px" aria-labelledby="sunucu">
+                                    <div class="row no-gutters">
+                                        <div class="col-md-6">
+                                            <div class="menu-item-wrap py-0 p-md-3 p-lg-3">
+
+                                                <div class="title-with-icon-item">
+                                                    <a class="title-with-icon-link" title="Türkiye VPS" href="/sanal_sunucu.php">
+                                                        <div class="media align-items-center">
+                                                            <div class="menu-item-icon rounded-circle primary-bg">
+                                                                <i class="fas fa-podcast"></i>
+                                                            </div>
+                                                            <div class="media-body">
+                                                                <span class="u-header__promo-title">Türkiye VPS</span>
+                                                                <small class="u-header__promo-text">Türkiye lokasyon sanal sunucu!</small>
+                                                            </div>
+                                                        </div>
+                                                    </a>
+                                                </div>
+
+                                                <div class="title-with-icon-item">
+                                                    <a class="title-with-icon-link" title="Türkiye VDS" href="/vds_sunucu.php">
+                                                        <div class="media align-items-center">
+                                                            <div class="menu-item-icon rounded-circle accent-bg">
+                                                                <i class="fas fa-clouds"></i>
+                                                            </div>
+                                                            <div class="media-body">
+                                                                <span class="u-header__promo-title">Türkiye VDS</span>
+                                                                <small class="u-header__promo-text">Tamamen sizler için bölünmüş paketler!</small>
+                                                            </div>
+                                                        </div>
+                                                    </a>
+                                                </div>
+                                                <div class="title-with-icon-item">
+                                                    <a class="title-with-icon-link" title="Fiziksel sunucu" href="/fiziksel_sunucu.php">
+                                                        <div class="media align-items-center">
+                                                            <div class="menu-item-icon rounded-circle primary-bg">
+                                                                <i class="fas fa-cloud"></i>
+                                                            </div>
+                                                            <div class="media-body">
+                                                                <span class="u-header__promo-title">Fiziksel - vDedicated </span>
+                                                                <small class="u-header__promo-text">3 Farklı lokasyon seçeneğiyle!</small>
+                                                            </div>
+                                                        </div>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <div class="menu-item-wrap py-0 p-md-3 p-lg-3">
+
+                                                <div class="title-with-icon-item">
+                                                    <a class="title-with-icon-link" title="Performans VPS" href="/performans_sunucu.php">
+                                                        <div class="media align-items-center">
+                                                            <div class="menu-item-icon rounded-circle primary-bg">
+                                                                <i class="fas fa-database"></i>
+                                                            </div>
+                                                            <div class="media-body">
+                                                                <span class="u-header__promo-title">Performans VPS</span>
+                                                                <small class="u-header__promo-text">4 Ghz İşlemci performansı!</small>
+                                                            </div>
+                                                        </div>
+                                                    </a>
+                                                </div>
+                                                
+                                                <div class="title-with-icon-item">
+                                                    <a class="title-with-icon-link" title="10 Gbit VDS" href="10gbit_vds.php">
+                                                        <div class="media align-items-center">
+                                                            <div class="menu-item-icon rounded-circle accent-bg">
+                                                                <i class="fas fa-globe"></i>
+                                                            </div>
+                                                            <div class="media-body">
+                                                                <span class="u-header__promo-title">10 Gbit VDS </span>
+                                                                <small class="u-header__promo-text">10 Gbit port hızına sahip vds sunucu!</small>
+                                                            </div>
+                                                        </div>
+                                                    </a>
+                                                </div>
+                                                <div class="title-with-icon-item">
+                                                    <a class="title-with-icon-link" title="Sunucu Barındırma" href="/sunucu_barindirma.php">
+                                                        <div class="media align-items-center">
+                                                            <div class="menu-item-icon rounded-circle primary-bg">
+                                                                <i class="fas fa-tower-broadcast"></i>
+                                                            </div>
+                                                            <div class="media-body">
+                                                                <span class="u-header__promo-title">Sunucu Barındırma</span>
+                                                                <small class="u-header__promo-text">3 Farklı verimerkezi imkanı!</small>
+                                                            </div>
+                                                        </div>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="nav-item hs-has-mega-menu custom-nav-item position-relative" data-position="center">
+                                <a id="diger" class="nav-link custom-nav-link main-link-toggle" title="Diğer" href="JavaScript:Void(0);" aria-haspopup="true" aria-expanded="false">Diğer</a>
+                                <div class="hs-mega-menu main-sub-menu" style="width: 715px" aria-labelledby="diger">
+                                    <div class="row no-gutters">
+                                        <div class="col-md-6">
+                                            <div class="menu-item-wrap py-0 p-md-3 p-lg-3">
+                                                <div class="title-with-icon-item">
+                                                    <a class="title-with-icon-link" title="Sunucu Lisansları" href="/lisanslar.php">
+                                                        <div class="media align-items-center">
+                                                            <div class="menu-item-icon rounded-circle accent-bg">
+                                                                <i class="fas fa-file-certificate"></i>
+                                                            </div>
+                                                            <div class="media-body">
+                                                                <span class="u-header__promo-title">Sunucu Lisansları</span>
+                                                                <small class="u-header__promo-text">Internal Sanal sunucu lisansları</small>
+                                                            </div>
+                                                        </div>
+                                                    </a>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="menu-item-wrap py-0 p-md-3 p-lg-3">
+                                                <div class="title-with-icon-item">
+                                                    <a class="title-with-icon-link" title="IP Hizmetleri" href="/ip.php">
+                                                        <div class="media align-items-center">
+                                                            <div class="menu-item-icon rounded-circle primary-bg">
+                                                                <i class="fas fa-arrows-repeat"></i>
+                                                            </div>
+                                                            <div class="media-body">
+                                                                <span class="u-header__promo-title">IP Hizmetleri</span>
+                                                                <small class="u-header__promo-text">Hizmetlerinize ek IP Hizmeti!</small>
+                                                            </div>
+                                                        </div>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="menu-item-wrap py-0 p-md-3 p-lg-3">
+                                                <div class="title-with-icon-item">
+                                                    <a class="title-with-icon-link" title="ISP Manager Lisans" href="/lisanslar.php">
+                                                        <div class="media align-items-center">
+                                                            <div class="menu-item-icon rounded-circle primary-bg">
+                                                                <i class="fas fa-arrows-repeat"></i>
+                                                            </div>
+                                                            <div class="media-body">
+                                                                <span class="u-header__promo-title">ISP Manager Lisans</span>
+                                                                <small class="u-header__promo-text">Hizmetlerinize ek ISP Manager Lisans Hizmeti!</small>
+                                                            </div>
+                                                        </div>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </li>
+
+                            <li class="nav-item hs-has-mega-menu custom-nav-item position-relative" data-position="center">
+                                <a id="aboutMegaMenu1" class="nav-link custom-nav-link main-link-toggle" title="Kurumsal" href="JavaScript:Void(0);" aria-haspopup="true" aria-expanded="false">Kurumsal</a>
+
+                                <div class="hs-mega-menu main-sub-menu" style="width: 320px" aria-labelledby="aboutMegaMenu1">
+                                    <div class="title-with-icon-item">
+                                        <a class="title-with-icon-link" title="Poyraz Hosting Hakkında" href="/hakkimizda.php">
+                                            <div class="media align-items-center">
+                                                <div class="menu-item-icon rounded-circle primary-bg">
+                                                    <i class="fas fa-info"></i>
+                                                </div>
+                                                <div class="media-body">
+                                                    <span class="u-header__promo-title">Firmamız Hakkında</span>
+                                                    <small class="u-header__promo-text">Bizi yakından tanıyın</small>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </div>
+                                    <div class="title-with-icon-item">
+                                        <a class="title-with-icon-link" title="Banka Bilgilerimiz" href="/banka_hesap_bilgileri.php">
+                                            <div class="media align-items-center">
+                                                <div class="menu-item-icon rounded-circle accent-bg">
+                                                    <i class="fas fa-university"></i>
+                                                </div>
+                                                <div class="media-body">
+                                                    <span class="u-header__promo-title">Banka Bilgilerimiz</span>
+                                                    <small class="u-header__promo-text">Ödeme Kanallarımız</small>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </div>
+                                    <div class="title-with-icon-item">
+                                        <a class="title-with-icon-link" title="İletişim Bilgilerimiz" href="/iletisim.php">
+                                            <div class="media align-items-center">
+                                                <div class="menu-item-icon rounded-circle primary-bg">
+                                                    <i class="fas fa-phone"></i>
+                                                </div>
+                                                <div class="media-body">
+                                                    <span class="u-header__promo-title">İletişim Bilgilerimiz</span>
+                                                    <small class="u-header__promo-text">Hızlıca iletişime geçin</small>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </div>
+                                    
+                                </div>
+                            </li>
+                            <li class="nav-item custom-nav-item">
+                                <a class="nav-link custom-nav-link" title="Blog" href="/blog.php">Blog</a>
+                            </li>
+                            
+                                                        
+                            
+                            
+                            <li class="nav-item header-nav-last-item-- d-flex align-items-center">
+                                <a id="sepet" class="btn" title="Poyraz hosting sepet" href="/cart.php?a=view" style="background-color: transparent !important;">
+                                    <div class="shopping"> 0</div>
+                                    <i style="color:#007BFF ;font-size: 20pt;" class="fa fa-shopping-cart"></i>
+                                    <p class="mobile-only" style="font-size:15px;white-space: nowrap;">Sepet</p>
+                                </a>
+                                                                <a data-toggle="popover" data-trigger="hover" data-placement="bottom" data-content="Giriş Yap" data-original-title="" title="" id="login" class="btn mobile-only" title="Giriş Yap" href="/clientarea.php" style="background-color: transparent !important;">
+                                    <i style="color:#007BFF ;font-size: 20pt;" class="fa fa-right-to-bracket"></i>
+                                    <p style="font-size:15px;white-space: nowrap;">Kullanıcı Girişi</p>
+                                </a>
+                                 <a data-toggle="popover" data-trigger="hover" data-placement="bottom" data-content="Kayıt Ol" data-original-title="" title="" id="register" class="btn mobile-only" title="Kayıt OL" href="/register.php" style="background-color: transparent !important;">
+                                    <i style="color:#007BFF ;font-size: 20pt;" class="fa fa-user"></i>
+                                    <p style="font-size:15px;white-space: nowrap;">Kayıt Ol</p>
+                                </a>
+                                
+                                
+                                                                                            </li>
+                                                        <li class="nav-item hs-has-mega-menu custom-nav-item position-relative" data-position="center">
+                                <a id="aboutMegaMenu5" class="nav-link custom-nav-link main-link-toggle dil mobile-none" href="JavaScript:Void(0);" aria-haspopup="true" aria-expanded="false"><img style="max-width: 30px;" width="30px" height="20px" loading="lazy" src="/templates/poyrazz/assets/img/dil/tr.png" alt=""></a>
+                                <div class="hs-mega-menu main-sub-menu" style="width: 100px" aria-labelledby="sunucu">
+                                    <div class="row no-gutters">
+
+                                        <div class="col-md-6">
+                                            <div class="menu-item-wrap">
+                                                <div class="title-with-icon-item dil-pad">
+                                                    <a class="title-with-icon-link" href="?language=turkish">
+                                                        <div class="media align-items-center">
+                                                            <img loading="lazy" width="100%" height="100%" src="/templates/poyrazz/assets/img/dil/tr.png"  title="Türkiye"  alt="Türkiye">
+                                                        </div>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="menu-item-wrap">
+                                                <div class="title-with-icon-item dil-pad">
+                                                    <a class="title-with-icon-link" href="?language=english">
+                                                        <div class="media align-items-center">
+                                                            <img loading="lazy" width="100%" height="100%" src="/templates/poyrazz/assets/img/dil/EN.png" title="English" alt="English">
+                                                        </div>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+
+                                    </div>
+                                </div>
+                                </li>
+                                                    </ul>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+    
+
+<style>
+    .blog-content pre {
+        background-color: #f6f8fa; /* Hafif gri arka plan */
+        border: 1px solid #d0d7de; /* İnce çerçeve */
+        border-radius: 6px;        /* Köşeleri yuvarlatma */
+        padding: 16px;             /* İç boşluk */
+        font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace; /* Kod fontu */
+        font-size: 14px;           /* Yazı boyutu */
+        line-height: 1.45;         /* Satır yüksekliği */
+        overflow-x: auto;          /* Uzun kodlarda yana kaydırma çubuğu çıkar */
+        color: #24292e;            /* Yazı rengi (koyu gri) */
+        margin-bottom: 20px;       /* Alt boşluk */
+    }
+
+    .blog-content pre code {
+        background-color: transparent;
+        border: none;
+        padding: 0;
+        color: inherit;
+        font-size: 100%;
+    }
+</style>
+
+<section class="gradient-bg" style="padding-top: 150px;padding-bottom: 75px;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-9 col-lg-8">
+                <div class="hero-content-wrap text-white text-center position-relative">
+                    <h1 class="text-white">Linux Sudo Visudo ile Kullanıcı ve Group Yetkilendirmesi</h1>
+                    <p class="lead"> 
+                        <a style="color: white;" href="https://www.poyrazhosting.com.tr/blog.php"> <i class="fas fa-arrow-left"></i> Blog Listesine Dön</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="our-blog-section ptb-100">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-10 col-lg-9">
+                <div class="blog-details-wrap bg-white border rounded p-4 shadow-sm">
+                    <div class="blog-img mb-4">
+                        <img src="https://blog.poyrazhosting.com.tr/assets/resimler/42520912-73466883.png" 
+                             class="img-fluid rounded w-100" 
+                             style="max-height: 500px; object-fit: cover;" 
+                             alt="Linux Sudo Visudo ile Kullanıcı ve Group Yetkilendirmesi">
+                    </div>
+
+                    <div class="blog-meta mb-3 text-muted">
+                        <small><i class="fas fa-eye"></i> Görüntülenme: 519</small>
+                    </div>
+
+                    <hr>
+
+                    <div class="blog-content mt-4">
+                        <p><span style="font-size:20px"><strong>Linux Sudo Visudo ile Kullanıcı ve Group Yetkilendirmesi</strong></span></p>
+
+<p>&nbsp;</p>
+
+<p>Linux&#39;ta <code>visudo</code> komutuyla, kullanıcı ve gruplara &ouml;zel yetkilendirme ayarları yapabilirsiniz. <code>visudo</code>, <code>/etc/sudoers</code> dosyasını d&uuml;zenlemek i&ccedil;in kullanılan g&uuml;venli bir ara&ccedil;tır. Bu dosya &uuml;zerinde yapılacak hatalar sistemi etkileyebilir, bu nedenle <strong><code>visudo</code> </strong>kullanmak &ouml;nerilir. İşte bu işlemin nasıl yapıldığına dair adımlar:</p>
+
+<hr />
+<h3><span style="font-size:16px"><strong>1. Visudo ile Sudoers Dosyasını A&ccedil;ma</strong></span></h3>
+
+<p>Sudoers dosyasını d&uuml;zenlemek i&ccedil;in şu komutu kullanın:</p>
+
+<blockquote>
+<p>sudo visudo</p>
+</blockquote>
+
+<hr />
+<h3><span style="font-size:16px"><strong>2. Kullanıcıya Yetki Verme</strong></span></h3>
+
+<p>Bir kullanıcıya belirli veya t&uuml;m komutlar i&ccedil;in root yetkisi vermek i&ccedil;in aşağıdaki bi&ccedil;imde d&uuml;zenleme yapabilirsiniz:</p>
+
+<h4><strong>Tam Yetki</strong></h4>
+
+<p>Bir kullanıcıya t&uuml;m komutlar i&ccedil;in root yetkisi vermek:</p>
+
+<blockquote>
+<p>kullanici_adi ALL=(ALL:ALL) ALL</p>
+</blockquote>
+
+<h4><strong>&Ouml;rnek:</strong></h4>
+
+<p><strong><code>ahmet</code> </strong>kullanıcısına tam yetki vermek i&ccedil;in:</p>
+
+<blockquote>
+<p>ahmet ALL=(ALL:ALL) ALL</p>
+</blockquote>
+
+<h4><span style="font-size:16px"><strong>Belirli Komutlar İ&ccedil;in Yetki</strong></span></h4>
+
+<p>Bir kullanıcıya sadece belirli komutlar i&ccedil;in yetki vermek:</p>
+
+<blockquote>
+<p>kullanici_adi ALL=(ALL:ALL) /usr/bin/komut1, /bin/komut2</p>
+</blockquote>
+
+<h4><strong>&Ouml;rnek:</strong></h4>
+
+<p><strong><code>ahmet</code> </strong>kullanıcısına sadece <strong><code>apt update</code></strong> ve<strong> <code>apt upgrade</code> </strong>komutları i&ccedil;in yetki vermek:</p>
+
+<blockquote>
+<p>ahmet ALL=(ALL:ALL) /usr/bin/apt update, /usr/bin/apt upgrade</p>
+</blockquote>
+
+<hr />
+<h3><span style="font-size:16px"><strong>3. Gruplara Yetki Verme</strong></span></h3>
+
+<p>Bir gruba (&ouml;rneğin <code>developers</code>) yetki vermek i&ccedil;in <code>%</code> sembol&uuml; kullanılır:</p>
+
+<h4><strong>Tam Yetki</strong></h4>
+
+<blockquote>
+<p>%grup_adi ALL=(ALL:ALL) ALL</p>
+</blockquote>
+
+<h4><strong>&Ouml;rnek:</strong></h4>
+
+<p><strong><code>developers</code> </strong>grubuna tam yetki vermek:</p>
+
+<blockquote>
+<p>%developers ALL=(ALL:ALL) ALL</p>
+</blockquote>
+
+<h4><strong>Belirli Komutlar İ&ccedil;in Yetki</strong></h4>
+
+<blockquote>
+<p>%grup_adi ALL=(ALL:ALL) /path/to/komut1, /path/to/komut2</p>
+</blockquote>
+
+<h4><strong>&Ouml;rnek:</strong></h4>
+
+<p><strong><code>developers</code> </strong>grubuna sadece <strong><code>reboot</code></strong> ve <code><strong>systemctl restart</strong></code><strong> </strong>komutları i&ccedil;in yetki vermek:</p>
+
+<blockquote>
+<p>%developers ALL=(ALL:ALL) /sbin/reboot, /bin/systemctl restart</p>
+</blockquote>
+
+<hr />
+<h3><span style="font-size:16px"><strong>4. Parolasız Sudo Yetkisi Verme</strong></span></h3>
+
+<p>Bir kullanıcıya veya gruba sudo komutlarında parola sormaması i&ccedil;in şu yapı kullanılır:</p>
+
+<h4><strong>Kullanıcı i&ccedil;in:</strong></h4>
+
+<blockquote>
+<p>kullanici_adi ALL=(ALL:ALL) NOPASSWD: ALL</p>
+</blockquote>
+
+<p>Grup i&ccedil;in:</p>
+
+<blockquote>
+<p>%grup_adi ALL=(ALL:ALL) NOPASSWD: ALL</p>
+</blockquote>
+
+<h4><strong>Belirli Komutlarda Parolasız Yetki:</strong></h4>
+
+<blockquote>
+<p>kullanici_adi ALL=(ALL:ALL) NOPASSWD: /path/to/komut1, /path/to/komut2</p>
+</blockquote>
+
+<hr />
+<h3><span style="font-size:16px"><strong>5. Sudoers Dosyasını Test Etme</strong></span></h3>
+
+<p>Sudoers dosyasında yapılan d&uuml;zenlemelerin doğru olup olmadığını test etmek i&ccedil;in:</p>
+
+<blockquote>
+<p>sudo visudo -c</p>
+</blockquote>
+
+<p>Eğer herhangi bir hata yoksa şu sonucu g&ouml;r&uuml;rs&uuml;n&uuml;z:</p>
+
+<blockquote>
+<p>/etc/sudoers: parsed OK</p>
+</blockquote>
+
+<hr />
+<h3><span style="font-size:16px"><strong>&Ouml;rnek Sudoers Dosyası</strong></span></h3>
+
+<blockquote>
+<p># root kullanıcısı i&ccedil;in tam yetki<br />
+root ALL=(ALL:ALL) ALL</p>
+
+<p># ahmet kullanıcısı i&ccedil;in tam yetki<br />
+ahmet ALL=(ALL:ALL) ALL</p>
+
+<p># ayse kullanıcısı i&ccedil;in sadece belirli komutlar<br />
+ayse ALL=(ALL:ALL) /usr/bin/apt update, /usr/bin/apt upgrade</p>
+
+<p># developers grubu i&ccedil;in tam yetki<br />
+%developers ALL=(ALL:ALL) ALL</p>
+
+<p># destek grubu i&ccedil;in sadece reboot yetkisi, parolasız<br />
+%destek ALL=(ALL:ALL) NOPASSWD: /sbin/reboot</p>
+</blockquote>
+
+<p>Bu şekilde <strong><code>visudo</code> </strong>ile kullanıcı ve grup bazlı yetkilendirme yapabilirsiniz.</p>
+
+                    </div>
+
+                </div>
+                <div class="mt-4 text-center">
+                    <a href="https://www.poyrazhosting.com.tr/blog.php" class="btn btn-primary">Diğer Yazılara Göz At</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+    
+    <!--Referanslar start-->
+        <section class="client-section  ptb-100">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-12">
+                        <div class="owl-carousel owl-theme clients-carousel dot-indicator">
+                             <div class="item partner-div">
+                                <img  loading="lazy" width="100%" height="40px" src="/templates/poyrazz/assets/img/customers/Ispmanager-logo.svg.png" alt="ispmanager_logo" class="customer-logo">
+                            </div>
+                            <div class="item partner-div">
+                                <img  loading="lazy" width="100%" height="40px" src="/templates/poyrazz/assets/img/customers/cpanel-min.png" alt="cPanel_logo" class="customer-logo">
+                            </div>
+                            <div class="item partner-div">
+                                <img  loading="lazy" width="100%" height="40px" src="/templates/poyrazz/assets/img/customers/cloudflare.png" alt="cloud_logo" class="customer-logo">
+                            </div>
+                           <div class="item partner-div">
+                                <img  loading="lazy" width="100%" height="40px" src="/templates/poyrazz/assets/img/customers/cloudlinux-min.png" alt="cloudlinux_logo" class="customer-logo">
+                            </div>
+                            <div class="item partner-div">
+                                <img  loading="lazy" width="100%" height="40px" src="/templates/poyrazz/assets/img/customers/sql.png" alt="sql_logo" class="customer-logo">
+                            </div>
+                            <div class="item partner-div">
+                                <img  loading="lazy" width="100%" height="40px" src="/templates/poyrazz/assets/img/customers/litespeed-min.png" alt="litespeed_logo" class="customer-logo">
+                            </div>
+                            <div class="item partner-div">
+                                <img  loading="lazy" width="100%" height="40px" src="/templates/poyrazz/assets/img/customers/Vmware-min.png" alt="vmware_logo" class="customer-logo">
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--Referanslar end-->
+    
+    
+    
+    
+    <footer class="footer-1 ptb-60 gradient-bg">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12 col-lg-4 mb-4 mb-md-4 mb-sm-4 mb-lg-0">
+                    <a href="#" class="navbar-brand mb-2">
+                        <img loading="lazy" height="100%" width="100%" src="/templates/poyrazz/assets/img/logo-white.png" alt="logo" class="img-fluid">
+                    </a>
+                    <br>
+                    <p>Poyraz Hosting, 2007 yılında girişimine başlanmış
+                        bu zamana kadar gerek alt yapı çalışmaları gerek
+                        sistem optimizeleri ile zaman harcamış, İstanbul'da
+                        kurulmuş bir Hosting firmasıdır.
+                    
+                    </p><span class="h5"><a title="Hakkimizda" href="/hakkimizda.php">Daha Fazla > </a></span>
+                    <ul class="list-inline social-list-default background-color social-hover-2 mt-2">
+
+                        <li class="list-inline-item">
+                            <span class="h6 text-white" >Sosyal ağlarda biz;</span>
+                        </li> 
+                        <li></li>
+                        <li class="list-inline-item"><a class="iconlar" rel="nofollow" href="https://www.facebook.com/poyrazhostingcom"><i class="fab fa-facebook"></i>Facebook</a></li>
+                        <li class="list-inline-item"><a class="iconlar" rel="nofollow" href="https://twitter.com/PoyrazHosting"><i class="fab fa-twitter"></i>Twitter</a></li>
+                        <li class="list-inline-item"><a class="iconlar" rel="nofollow" href="https://www.instagram.com/poyrazhostingcom/"><i class="fab fa-instagram"></i>Instagram</a></li>
+                        <li class="list-inline-item"><a class="iconlar" rel="nofollow" href="https://wa.me/+905307125464"><i class="fab fa-whatsapp"></i>Whatsapp</a></li>
+                        
+                    </ul>
+                    <a class="h6 text-white" rel="nofollow" href="submitticket.php"><i class="fa fa-ticket"></i> Destek Bildirimi Oluştur</a>
+                </div>
+                <div class="col-md-12 col-lg-8">
+                    <div class="row mt-0">
+                        <div class="col-sm-6 col-md-3 col-lg-3 mb-4 mb-sm-4 mb-md-0 mb-lg-0">
+                            <span class="h5 font-weight-normal text-white">WEB HOSTİNG</span>
+                            <ul>
+                                <li>
+                                    <a title="Ücretsiz Hosting" href="/cart.php?a=add&pid=67">Ücretsiz Hosting</a>
+                                </li>
+                                <li>
+                                    <a title="Premium Hosting" href="/paylasimli_hosting.php">Premium Hosting</a>
+                                </li>
+                                <li>
+                                    <a title="Sınırsız Hosting" href="/paylasimli_hosting.php">Sınırsız Hosting</a>
+                                </li>
+                                <li>
+                                    <a title="Kurumsal Hosting" href="/kurumsal_hosting.php">Kurumsal Hosting</a>
+                                </li>
+                                <li>
+                                    <a title="Reseller Hosting" href="/reseller_hosting.php">Reseller Hosting</a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-sm-6 col-md-3 col-lg-3 mb-4 mb-sm-4 mb-md-0 mb-lg-0">
+                            <span class="h6 font-weight-normal text-white">SUNUCU</span>
+                            <ul>
+                                <li>
+                                    <a title="Türkiye Sanal Sunucular" href="/sanal_sunucu.php">Türkiye Sanal Sunucular</a>
+                                </li>
+                                <li>
+                                    <a title="Yurtdışı Sanal Sunucular" href="/y_sunucu.php">Yurtdışı Sanal Sunucular</a>
+                                </li>
+                                <li>
+                                    <a title="Performans Sanal Sunucular" href="/performans_sunucu.php">Performans Sanal Sunucular</a>
+                                </li>
+                                <li>
+                                    <a title="Türkiye VDS Sunucular" href="/vds_sunucu.php">Türkiye VDS Sunucular </a>
+                                </li>
+                                <li>
+                                    <a title="Kiralık Sunucular" href="/fiziksel_sunucu.php">Kiralık Sunucular</a>
+                                </li>
+                                <li>
+                                    <a title="Sunucu Barındırma" href="/sunucu_barindirma.php">Sunucu Barındırma</a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-sm-6 col-md-3 col-lg-3 mb-4 mb-sm-4 mb-md-0 mb-lg-0">
+                            <span class="h6 font-weight-normal text-white">HİZMETLERİMİZ</span>
+                            <ul>
+                                <li>
+                                    <a title="SSL Sertifikaları" href="#">SSL Sertifikaları</a>
+                                </li>
+                                <li>
+                                    <a title="Lisanslar" href="/lisanslar.php">Lisanslar</a>
+                                </li>
+                                <li>
+                                    <a title="IP Hizmeteri" href="/ip.php">IP Hizmeteri</a>
+                                </li>
+                                <li>
+                                    <a title="Ücretsiz Domain" href="/">Ücretsiz Domain</a>
+                                </li>
+                                
+                            </ul>
+                        </div>
+                        <div class="col-sm-6 col-md-3 col-lg-3">
+                            <span class="h6 font-weight-normal text-white">KURUMSAL</span>
+                            <ul>
+                                <li>
+                                    <a title="Hakkımızda" href="/hakkimizda.php">Hakkımızda</a>
+                                </li>
+                                <li>
+                                    <a title="Banka Hesap Bilgileri" href="/banka_hesap_bilgileri.php">Banka Hesap Bilgileri</a>
+                                </li>
+                                <li>
+                                    <a title="Yer Sağlayıcı Belgesi" rel="nofollow" href="https://www.btk.gov.tr/ticari-amacli-hizmet-verenler-yer-saglayici-listesi?page=1&q=YUNUS%20EMRE%20ATILGAN">Yer Sağlayıcı Belgesi</a>
+                                </li>
+                                <li>
+                                    <a title="Vergi Levhası" href="/hakkimizda.php">Vergi Levhası</a>
+                                </li>
+                                <li>
+                                    <a title="İletişim" href="/iletisim.php">İletişim</a>
+                                </li>
+                                <li>
+                                    <a title="Hizmet Sözleşmesi" href="/hizmet_sozlesmesi.php">Hizmet Sözleşmesi</a>
+                                </li>
+                                <li>
+                                    <a title="Gizlilik Sözleşmesi" href="/gizlilik_sozlesmesi.php">Gizlilik Sözleşmesi</a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-sm-6 col-md-3 col-lg-3">
+                            <span class="h6 font-weight-normal text-white">Dil seçin</span>
+                            <ul>
+                                
+                                <li>
+                                    <a title="Türkçe" href="?language=turkish">Türkçe</a>
+                                </li>
+                                <li>
+                                    <a title="English" href="?language=english">English</a>
+                                </li>
+                               
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                <div id="ETBIS"><div id="b6400af4d8a3412a8cd8b8d583db55f6"><a href="https://etbis.eticaret.gov.tr/sitedogrulama/b6400af4d8a3412a8cd8b8d583db55f6" target="_blank"><img   aria-label="etbis" alt="etbis" style='width:100px; height:120px' loading="lazy" src="/templates/poyrazz/assets/img/etbis.png"/></a></div></div>
+
+        </div>
+
+    </footer>
+
+    <div class="footer-bottom py-3 gray-light-bg">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 col-lg-7">
+                    <div class="copyright-wrap "><br>
+                        <p class="mb-0">Copyright © 2007 - 2026 Poyraz Hosting | Tüm Hakları Saklıdır.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-5">
+                    <div class="terms-policy-wrap text-lg-right text-md-right text-left">
+                        <ul class="list-inline">
+                            <li class="list-inline-item"><br>
+                                <img  loading="lazy" height="100%" width="100%" alt="Çalıştığımız bankalar" src="/templates/poyrazz/assets/img/footer-bank.png" alt="bankalar" srcset=""> <br><br>
+                                
+                            </li>
+                            
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="scroll-top scroll-to-target primary-bg text-white" data-target="html">
+        <span class="fas fa-hand-point-up"></span>
+    </div>
+    
+    <script src="/templates/poyrazz/assets/js/vendors/popper.min.js"></script>
+    <script src="/templates/poyrazz/assets/js/vendors/bootstrap.min.js"></script>
+    <!-- <script src="/templates/poyrazz/assets/js/vendors/bootstrap-slider.min.js"></script> 
+    <script src="/templates/poyrazz/assets/js/vendors/jquery.easing.min.js"></script>-->
+    <script src="/templates/poyrazz/assets/js/vendors/owl.carousel.min.js"></script>
+    <!--<script src="/templates/poyrazz/assets/js/vendors/countdown.min.js"></script>
+    <script src="/templates/poyrazz/assets/js/vendors/jquery.waypoints.min.js"></script>-->
+    <script src="/templates/poyrazz/assets/js/vendors/jquery.rcounterup.js"></script>
+    <script src="/templates/poyrazz/assets/js/vendors/magnific-popup.min.js"></script>
+    <script src="/templates/poyrazz/assets/js/vendors/validator.min.js"></script>
+    <script src="/templates/poyrazz/assets/js/vendors/hs.megamenu.js"></script>
+    <script src="/templates/poyrazz/assets/js/app.js"></script>
+    <script src="/templates/poyrazz/assets/js/whmcs.js"></script>
+    <script src="/templates/poyrazz/assets/js/widget.js" charset="utf-8" defer></script>
+    
+    
+    <script type="text/javascript">
+				
+
+			var csrfToken = 'ee162a822a6caedbf2a754139cb46217d03f1ed9',
+			markdownGuide = 'Markdown Rehberi',
+			locale = 'en_GB',
+			saved = 'kaydedildi',
+			saving = 'otomatik kaydediliyor';
+            
+			//$(function () {
+			//	$('#langScroll, #taskScroll').slimScroll({
+			//		height: '190px',
+			//		disableFadeOut: true,
+			//		touchScrollStep: 50
+			//	});
+			//});
+		
+			$(".pricing-slider").owlCarousel({ 
+				autoPlay: 3000,
+				itemsCustom : [
+					[0, 1],
+					[450, 1],
+					[600, 2],
+					[700, 2],
+					[1000, 3],
+					[1200, 4]
+					],
+				pagination: true
+			});
+		
+			$(".features-slider").owlCarousel({ 
+				autoPlay: 3000,
+				itemsCustom : [
+					[0, 1],
+					[450, 1],
+					[600, 2],
+					[700, 2],
+					[1000, 3]
+					],
+				pagination: true
+			});
+			
+			$(".partners-slider").owlCarousel({ 
+				autoPlay: 3000,
+				pagination: false,
+				items : 5
+			});
+			
+			$("p:contains('Powered by')").remove();
+			
+		</script>
+
+<!--Start of Tawk.to Script-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+  setTimeout(function() {
+    var s1=document.createElement("script"), s0=document.getElementsByTagName("script")[0];
+    s1.async=true;
+    s1.src='https://embed.tawk.to/58c2eb7d78d62074c09dbca9/default';
+    s1.charset='UTF-8';
+    s1.setAttribute('crossorigin','*');
+    s0.parentNode.insertBefore(s1,s0);
+  }, 1000); // 1 saniye bekleme süresi
+})();
+</script>
+<!--End of Tawk.to Script-->
+
+
+
+
+<!--KUPONKODUREKLAM-->
+
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* Genel stil */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4; /* Arka plan */
+        }
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5); /* Transparan arka plan */
+            z-index: 999; /* Popup'ın arkasında ama diğer her şeyin önünde */
+            display: none; /* Varsayılan olarak gizli */
+        }
+        .popup {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            max-width: 400px;
+            background-color: #007bff; /* Açık mavi */
+            color: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+        }
+        .popup h2 {
+            margin: 0 0 10px;
+            font-size: 22px;
+            text-align: center;
+        }
+        .popup p {
+            margin: 10px 0;
+            font-size: 16px;
+            line-height: 1.5;
+            text-align: center;
+        }
+        .popup .coupon-code {
+            background-color: #ffffff; /* Beyaz kupon kodu */
+            color: #007bff; /* Açık mavi yazı */
+            font-weight: bold;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            text-align: center;
+            margin: 10px 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            font-size: 18px; /* Kupon kodu yazı boyutu */
+        }
+        .popup .info {
+            font-size: 14px;
+            text-align: center;
+        }
+        .popup .actions {
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .popup button {
+            background-color: #ffffff; /* Beyaz buton */
+            color: #007bff; /* Açık mavi yazı */
+            border: 2px solid #007bff; /* Açık mavi çerçeve */
+            padding: 8px 12px; /* Buton iç boşlukları */
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px; /* Buton yazı boyutu */
+        }
+        .popup button:hover {
+            background-color: #f4f4f4; /* Hafif gri hover efekti */
+        }
+        .popup .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: transparent; /* Şeffaf arka plan */
+            color: #ffffff; /* Beyaz yazı */
+            border: none; /* Çerçeve yok */
+            font-size: 20px; /* X butonu yazı boyutu */
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s ease; /* Hover için geçiş efekti */
+        }
+        .popup .close-btn:hover {
+            color: #000000; /* Hover durumunda siyah yazı */
+        }
+
+        /* Kopyalandı mesajı */
+        .copy-message {
+            display: none;
+            position: fixed;
+            top: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #007bff; /* Açık mavi */
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+            z-index: 1001;
+            font-size: 14px;
+        }
+
+        /* Responsive tasarım */
+        @media (max-width: 768px) {
+            .popup {
+                padding: 15px;
+            }
+            .popup h2 {
+                font-size: 20px;
+            }
+            .popup p {
+                font-size: 14px;
+            }
+            .popup .coupon-code {
+                font-size: 16px;
+                padding: 8px;
+            }
+            .popup button {
+                padding: 8px 12px;
+                font-size: 14px;
+            }
+            .popup .close-btn {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay" id="overlay" onclick="closePopup(false)"></div>
+    <div class="popup" id="promoPopup">
+        <button class="close-btn" onclick="closePopup(false)">✕</button>
+        <h2>Özel Sosyal Medya Kampanyası!</h2>
+        <p>
+            Firmamızdan ilk kez hizmet alacak yeni müşterilerimize özel olarak, tüm ürünlerde geçerli %40 indirim fırsatı sunulmaktadır. Bu kampanyadan yararlanmak için aşağıdaki kupon kodunu kullanabilirsiniz..
+        </p>
+        <div class="coupon-code" id="couponCode" onclick="copyCoupon()">SOSYALMEDYA</div>
+        <p class="info">Kupon kodunu kopyalamak için üzerine tıklayın.</p>
+        <div class="actions">
+            <button onclick="closePopup(true)">Bu iletiyi tekrar gösterme</button>
+            <button onclick="closePopup(false)">Kapat</button>
+        </div>
+    </div>
+
+    <div class="copy-message" id="copyMessage">Kupon kodu kopyalandı!</div>
+
+    <script>
+        // Popup'u ve overlay'i göster
+        //        Tüm ürünlerimizde 1 aylık %40 indirim fırsatından yararlanmak için aşağıdaki kupon kodunu kullanabilirsiniz.    
+
+        window.onload = function () {
+            if (!localStorage.getItem('hidePopup')) {
+                document.getElementById('promoPopup').style.display = 'block';
+                document.getElementById('overlay').style.display = 'block';
+            }
+        };
+
+        // Popup'u ve overlay'i kapat ve tercihi kaydet
+        function closePopup(dontShowAgain) {
+            document.getElementById('promoPopup').style.display = 'none';
+            document.getElementById('overlay').style.display = 'none';
+            if (dontShowAgain) {
+                localStorage.setItem('hidePopup', true);
+            }
+        }
+
+        // Kupon kodunu kopyala
+        function copyCoupon() {
+            const couponCode = document.getElementById('couponCode').innerText;
+            navigator.clipboard.writeText(couponCode).then(() => {
+                showCopyMessage();
+            });
+        }
+
+        // Kopyalandı mesajını göster
+        function showCopyMessage() {
+            const message = document.getElementById('copyMessage');
+            message.style.display = 'block';
+            setTimeout(() => {
+                message.style.display = 'none';
+            }, 2000); // 2 saniye sonra kaybolur
+        }
+    </script>
+</body>
+</html>
+
+
+<!--KUPONKODUREKLAM-->
+
+
+
+    </body>
+
+
+
+    </html>
+
+
+
+    4�1�R      iq(&iq((I;       �    O^partitionKey=%28https%2Cpoyrazhosting.com.tr%29,:https://www.poyrazhosting.com.tr/blog-detay/linux-sudo-visudo-ile-kullanici-ve-group-yetkilendirmesi necko:classified 1 peer-ip-address 185.114.20.124 peer-port 443 strongly-framed 1 security-info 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 request-method GET request-User-Agent Mozilla/5.0 (X11; Linux x86_64; rv:147.0) Gecko/20100101 Firefox/147.0 response-head HTTP/1.1 200 OK
+Server: Yoncu Bilisim Cozumleri
+Strict-Transport-Security: max-age=31536000
+Referrer-Policy: unsafe-url
+Content-Type: text/html; charset=utf-8
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: max-age=600, private, must-revalidate
+Pragma: no-cache
+Date: Wed, 21 Jan 2026 19:25:28 GMT
+Vary: User-Agent
+X-Frame-Options: SAMEORIGIN
+ original-response-headers Server: Yoncu Bilisim Cozumleri
+Strict-Transport-Security: max-age=31536000
+Referrer-Policy: unsafe-url
+Connection: Keep-Alive
+Keep-Alive: timeout=5, max=100
+Set-Cookie: YoncuKoruma=178.233.24.42;max-age=604800;path=/;samesite=none;secure
+Set-Cookie: YoncuSec=8164A61DCC8EA4AE4DC62AA3FBDC2E3E;max-age=604800;path=/;samesite=none;secure
+Content-Type: text/html; charset=utf-8
+set-cookie: WHMCSmWkFlzZoqiUo=eretl113jr732i7kgo4n2rqm27; path=/; secure; HttpOnly
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: max-age=600, private, must-revalidate
+Pragma: no-cache
+Transfer-Encoding: chunked
+Date: Wed, 21 Jan 2026 19:25:28 GMT
+Vary: User-Agent
+X-Frame-Options: SAMEORIGIN
+ ctid 1 net-response-time-onstart 2048 net-response-time-onstop 2329  L

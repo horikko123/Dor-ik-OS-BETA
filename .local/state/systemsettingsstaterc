@@ -1,0 +1,18 @@
+[FileDialogSize]
+1280x800 screen: Height=748
+1280x800 screen: Width=634
+
+[KFileDialog Settings]
+Recent Files[$e]=file:$HOME/Downloads/91049d74acc1af7fbec5a224089ce706.jpg
+Recent URLs[$e]=file:$HOME/Downloads/
+
+[MainWindow]
+1024x640 screen: Height=588
+1024x640 screen: Width=1016
+1280x800 screen: Height=748
+1280x800 screen: Width=1272
+State=AAAA/wAAAAD9AAAAAAAABPgAAALsAAAABAAAAAQAAAAIAAAACPwAAAAA
+
+[Open-with settings]
+CompletionMode=1
+History=kitty
